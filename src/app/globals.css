@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-black text-white font-sans;
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px, 100px 100px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/20 shadow-2xl;
+  }
+
+  .neon-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3), 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+
+  .neon-text-pastel {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-[#a7c7ff] via-[#cfa2ff] to-[#fff0a0];
+    text-shadow: 0 0 15px rgba(165, 180, 252, 0.4), 0 0 30px rgba(165, 180, 252, 0.2);
+  }
+
+  .glitch-text {
+    animation: glitch 2s infinite;
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .glitch-text::before {
+    color: #d2ff00;
+    z-index: -1;
+    animation: glitch-before 2s infinite;
+  }
+
+  .glitch-text::after {
+    color: #a020f0;
+    z-index: -2;
+    animation: glitch-after 2s infinite;
+  }
+
+  @keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    2% { transform: translate(-2px, 2px); }
+    4% { transform: translate(-2px, -2px); }
+    6% { transform: translate(2px, 2px); }
+    8% { transform: translate(2px, -2px); }
+    10% { transform: translate(0); }
+  }
+
+  @keyframes glitch-before {
+    0%, 100% { transform: translate(0); opacity: 0; }
+    2% { transform: translate(2px, -2px); opacity: 0.8; }
+    4% { transform: translate(-2px, 2px); opacity: 0.8; }
+    6% { transform: translate(0); opacity: 0; }
+  }
+
+  @keyframes glitch-after {
+    0%, 100% { transform: translate(0); opacity: 0; }
+    2% { transform: translate(-2px, -2px); opacity: 0.6; }
+    4% { transform: translate(2px, 2px); opacity: 0.6; }
+    6% { transform: translate(0); opacity: 0; }
+  }
+
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .pulse {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .cursor-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.8) 0%, transparent 70%);
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease;
+  }
+
+  .cursor-trail.active {
+    width: 40px;
+    height: 40px;
+  }
+
+  .interactive-hover {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+  }
+
+  .interactive-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 
+                0 0 20px rgba(0, 240, 255, 0.2);
+    border-color: rgba(0, 240, 255, 0.5);
+  }
+
+  .section-transition {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section-transition.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile-specific enhancements */
+  @media (max-width: 768px) {
+    .neon-text-pastel {
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 1.2;
+    }
+    
+    .cursor-trail {
+      display: none; /* Hide cursor trail on mobile */
+    }
+    
+    .glass-card {
+      backdrop-blur: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .interactive-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .interactive-hover:active {
+      transform: translateY(-2px) scale(0.98);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Reduce animation intensity on mobile */
+    .floating {
+      animation-duration: 8s;
+    }
+    
+    .pulse {
+      animation-duration: 5s;
+    }
+    
+    /* Better touch targets */
+    button, a {
+      min-height: 44px; /* iOS recommended minimum */
+      min-width: 44px;
+    }
+  }
+
+  /* Performance optimizations for low-end devices */
+  @media (max-width: 480px) {
+    .glitch-text::before,
+    .glitch-text::after {
+      display: none; /* Disable glitch effects on very small screens */
+    }
+    
+    .floating {
+      animation: none; /* Disable floating animations */
+    }
+    
+    .pulse {
+      animation: none; /* Disable pulse animations */
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-blur: 4px;
+    }
+  }
+}
+
+@layer utilities {
+  .text-shadow-neon {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+  }
+
+  .border-neon {
+    box-shadow: 0 0 10px currentColor, inset 0 0 10px currentColor;
+  }
+
+  .transition-all-custom {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
